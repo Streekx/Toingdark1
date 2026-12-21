@@ -673,8 +673,8 @@ class Add(StatesGroup):
 @dp.message(Command("start"))
 async def b_start(m: Message):
     ensure_user(m.from_user.id)
-    kb = K(inline_keyboard=[[B("Toing Dark kholo", web_app=WebAppInfo(url=WEBAPP_URL + "/app"))],
-                            [B("Account add (OTP)", callback_data="add")]])
+    kb = K(inline_keyboard=[[B(text="Toing Dark kholo", web_app=WebAppInfo(url=WEBAPP_URL + "/app"))],
+                            [B(text="Account add (OTP)", callback_data="add")]])
     await m.answer("<b>Toing Dark</b>\n\nMini app se order karo — QR kisi bhi UPI app se scan hoga.\n"
                    f"Fee ₹{int(FEE)}/order. Referral auto lagta hai.", reply_markup=kb)
 
