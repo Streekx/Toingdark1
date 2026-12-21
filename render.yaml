@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: toingdark
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python toingdark.py
+    healthCheckPath: /health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /data/toingdark.db
+      - key: PYTHON_VERSION
+        value: "3.12.5"
+      - key: REF_LINK
+        value: https://r.toingit.com/ref/ToingCampaign/31DC392
+      - key: ORDER_FEE
+        value: "3"
+      - key: BOT_TOKEN
+        sync: false
+      - key: FERNET_KEY
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
